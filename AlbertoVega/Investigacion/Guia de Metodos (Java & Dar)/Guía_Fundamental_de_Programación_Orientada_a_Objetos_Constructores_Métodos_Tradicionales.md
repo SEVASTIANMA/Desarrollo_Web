@@ -48,25 +48,25 @@ Dart decidió eliminar las palabras clave `public` y `private` para hacer el có
 * **Diferencia clave de alcance:** Mientras que en Java `private` protege el dato a nivel de **clase**, en Dart el guion bajo `_` protege el dato a nivel de **archivo (librería)**. Esto significa que dos clases distintas que vivan dentro del mismo archivo `.dart` pueden ver sus variables privadas entre sí, pero ningún archivo externo podrá acceder a ellas.
 
 
-## 3. Ejemplos Prácticos Explicados Bloque por Bloque
-
-### Ejemplos en Java
-
-#### Ejemplo Java 1: Clase `Estudiante` (Atributos privados, constructor público y método tradicional) ((El ejemplo se encuentra en la carpeta Ejemplo1.Metodos.java para correrlo y ponerlo a prueba.))
+### Ejemplo Java 1.
 
 ```java
-// BLOQUE 1: Declaración de la clase y sus atributos privados
-public class Estudiante {
+public class Main {
+    public static void main(String[] args) {
+        Estudiante alumno1 = new Estudiante("Camila", 4.2);
+        alumno1.verificarAprobacion();
+    }
+}
+
+class Estudiante {
     private String nombre;
     private double notaFinal;
 
-    // BLOQUE 2: Método Constructor
     public Estudiante(String nombreInicial, double notaInicial) {
         this.nombre = nombreInicial;
         this.notaFinal = notaInicial;
     }
 
-    // BLOQUE 3: Método Tradicional
     public void verificarAprobacion() {
         if (this.notaFinal >= 3.0) {
             System.out.println(this.nombre + " ha aprobado la materia.");
@@ -77,19 +77,25 @@ public class Estudiante {
 }
 ```
 
-#### Ejemplo Java 2: Clase `CuentaBancaria` (Uso de método tradicional con retorno y método privado auxiliar)
 
-```java
-// BLOQUE 1: Clase y atributo protegido
-public class CuentaBancaria {
+### Ejemplo Java 2.
+
+```
+public class Main {
+    public static void main(String[] args) {
+        CuentaBancaria miCuenta = new CuentaBancaria(500.0);
+        double nuevoSaldo = miCuenta.retirarDinero(150.0);
+        System.out.println("Saldo disponible después del retiro: $" + nuevoSaldo);
+    }
+}
+
+class CuentaBancaria {
     private double saldo;
 
-    // BLOQUE 2: Constructor que exige un depósito inicial
     public CuentaBancaria(double depositoInicial) {
         this.saldo = depositoInicial;
     }
 
-    // BLOQUE 3: Método tradicional público que devuelve un valor
     public double retirarDinero(double monto) {
         if (validarFondos(monto)) {
             this.saldo = this.saldo - monto;
@@ -97,8 +103,59 @@ public class CuentaBancaria {
         return this.saldo;
     }
 
-    // BLOQUE 4: Método tradicional privado (herramienta interna)
     private boolean validarFondos(double monto) {
         return monto > 0 && this.saldo >= monto;
     }
 }
+```
+
+### Ejemplo dart 1.
+
+```
+void main() {
+  Estudiante alumno1 = Estudiante('Camila', 4.2);
+  alumno1.verificarAprobacion();
+}
+
+class Estudiante {
+  String _nombre;
+  double _notaFinal;
+
+  Estudiante(this._nombre, this._notaFinal);
+
+  void verificarAprobacion() {
+    if (_notaFinal >= 3.0) {
+      print('$_nombre ha aprobado la materia.');
+    } else {
+      print('$_nombre debe presentar recuperación.');
+    }
+  }
+}
+```
+
+### Ejemplo dart 2.
+
+```
+void main() {
+  CuentaBancaria miCuenta = CuentaBancaria(500.0);
+  double nuevoSaldo = miCuenta.retirarDinero(150.0);
+  print('Saldo disponible después del retiro: \$$nuevoSaldo');
+}
+
+class CuentaBancaria {
+  double _saldo;
+
+  CuentaBancaria(this._saldo);
+
+  double retirarDinero(double monto) {
+    if (_validarFondos(monto)) {
+      _saldo = _saldo - monto;
+    }
+    return _saldo;
+  }
+
+  bool _validarFondos(double monto) {
+    return monto > 0 && _saldo >= monto;
+  }
+}
+```
