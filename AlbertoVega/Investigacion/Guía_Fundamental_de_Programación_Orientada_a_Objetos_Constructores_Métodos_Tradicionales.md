@@ -27,3 +27,14 @@ Una vez que el objeto ya fue construido, necesita realizar acciones o comportami
 | **Nombre** | Idéntico al nombre de la clase. | Libre y descriptivo (ej. `mostrarDatos`). |
 | **Tipo de retorno** | No tiene (ni `void`). | Obligatorio (`void`, `int`, `String`, etc.). |
 | **Frecuencia de llamada** | Una vez, al nacer el objeto (`new` / llamada directa). | Tantas veces como sea necesario. |
+
+
+## 2. Control de Acceso: Java (`public` / `private`) vs. Dart (`_`)
+
+En programación, proteger los datos internos de un objeto para evitar que sean modificados por error se conoce como **encapsulamiento**. Tanto Java como Dart permiten decidir qué partes de una clase son visibles para el resto del programa y cuáles son secretas, pero lo hacen con filosofías muy distintas.
+
+### En Java: Palabras Clave Explícitas
+Java utiliza modificadores de acceso escritos explícitamente antes de cada atributo, constructor o método:
+
+* **`public` (Público):** Cualquier otra clase en todo el proyecto puede ver, leer o ejecutar este elemento sin restricciones.
+* **`private` (Privado):** El elemento queda encerrado dentro de la propia clase donde fue creado. Ninguna otra clase externa puede acceder a él directamente; para leerlo o modificarlo de forma segura, se deben crear métodos públicos intermediarios (conocidos como *getters* y *setters*).
