@@ -12,3 +12,18 @@ El constructor es un bloque de código especial cuya única misión es **dar vid
 * **Cuándo se ejecuta:** Automáticamente una sola vez, al momento de instanciar (crear) el objeto.
 * **Nombre:** Siempre lleva exactamente el mismo nombre de la clase.
 * **Retorno:** Nunca devuelve ningún tipo de dato (ni siquiera `void`).
+
+### ¿Qué es un Método Tradicional?
+Una vez que el objeto ya fue construido, necesita realizar acciones o comportamientos. Los métodos tradicionales son las **habilidades o tareas** que el objeto puede ejecutar a lo largo de su existencia (como abrir la puerta o encender las luces).
+
+* **Cuándo se ejecuta:** Cada vez que el programador lo llame explícitamente.
+* **Nombre:** Puede tener cualquier nombre descriptivo (por convención, inicia con minúscula en formato *camelCase*, como `calcularTotal()`).
+* **Retorno:** Siempre debe indicar qué tipo de dato devuelve al terminar su tarea (por ejemplo, `int`, `String`, `double`), o usar la palabra `void` si solo ejecuta una acción sin entregar ningún resultado de vuelta.
+
+
+| Característica | Método Constructor | Método Tradicional |
+| :--- | :--- | :--- |
+| **Propósito principal** | Crear e inicializar el estado del objeto. | Definir el comportamiento o acciones del objeto. |
+| **Nombre** | Idéntico al nombre de la clase. | Libre y descriptivo (ej. `mostrarDatos`). |
+| **Tipo de retorno** | No tiene (ni `void`). | Obligatorio (`void`, `int`, `String`, etc.). |
+| **Frecuencia de llamada** | Una vez, al nacer el objeto (`new` / llamada directa). | Tantas veces como sea necesario. |
