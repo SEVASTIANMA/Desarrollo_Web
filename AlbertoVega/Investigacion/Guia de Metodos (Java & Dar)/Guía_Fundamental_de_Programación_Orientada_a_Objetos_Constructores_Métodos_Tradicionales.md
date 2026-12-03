@@ -46,3 +46,32 @@ Dart decidió eliminar las palabras clave `public` y `private` para hacer el có
 * **Público por defecto:** En Dart, absolutamente todo lo que escribas (clases, variables, constructores y métodos) es **público de manera automática**. No necesitas escribir ninguna palabra extra.
 * **Privado con guion bajo (`_`):** Si deseas que un atributo o método sea privado, simplemente colocas un **guion bajo (`_`) al inicio de su nombre** (por ejemplo, `_saldo`).
 * **Diferencia clave de alcance:** Mientras que en Java `private` protege el dato a nivel de **clase**, en Dart el guion bajo `_` protege el dato a nivel de **archivo (librería)**. Esto significa que dos clases distintas que vivan dentro del mismo archivo `.dart` pueden ver sus variables privadas entre sí, pero ningún archivo externo podrá acceder a ellas.
+
+
+## 3. Ejemplos Prácticos Explicados Bloque por Bloque
+
+### Ejemplos en Java
+
+#### Ejemplo Java 1: Clase `Estudiante` (Atributos privados, constructor público y método tradicional) ((El ejemplo se encuentra en la carpeta Ejemplo1.Metodos.java para correrlo y ponerlo a prueba.))
+
+```java
+// BLOQUE 1: Declaración de la clase y sus atributos privados
+public class Estudiante {
+    private String nombre;
+    private double notaFinal;
+
+    // BLOQUE 2: Método Constructor
+    public Estudiante(String nombreInicial, double notaInicial) {
+        this.nombre = nombreInicial;
+        this.notaFinal = notaInicial;
+    }
+
+    // BLOQUE 3: Método Tradicional
+    public void verificarAprobacion() {
+        if (this.notaFinal >= 3.0) {
+            System.out.println(this.nombre + " ha aprobado la materia.");
+        } else {
+            System.out.println(this.nombre + " debe presentar recuperación.");
+        }
+    }
+}
