@@ -1,7 +1,7 @@
 # Guía Fundamental de Programación Orientada a Objetos: Constructores, Métodos Tradicionales y Visibilidad en Java y Dart.
 
 
-## 1. Constructores frente a Métodos Tradicionales
+## 1. Constructores frente a Métodos Tradicionales.
 
 Cuando aprendemos Programación Orientada a Objetos (POO), solemos imaginar una **clase** como el plano arquitectónico de una casa, y un **objeto** como la casa ya construida a partir de ese plano. Para que esa casa exista y luego pueda usarse, necesitamos dos herramientas fundamentales dentro del código: los **métodos constructores** y los **métodos tradicionales**.
 
@@ -29,12 +29,20 @@ Una vez que el objeto ya fue construido, necesita realizar acciones o comportami
 | **Frecuencia de llamada** | Una vez, al nacer el objeto (`new` / llamada directa). | Tantas veces como sea necesario. |
 
 
-## 2. Control de Acceso: Java (`public` / `private`) vs. Dart (`_`)
+## 2. Control de Acceso: Java (`public` / `private`) vs. Dart (`_`).
 
 En programación, proteger los datos internos de un objeto para evitar que sean modificados por error se conoce como **encapsulamiento**. Tanto Java como Dart permiten decidir qué partes de una clase son visibles para el resto del programa y cuáles son secretas, pero lo hacen con filosofías muy distintas.
 
-### En Java: Palabras Clave Explícitas
+### En Java: Palabras Clave Explícitas.
 Java utiliza modificadores de acceso escritos explícitamente antes de cada atributo, constructor o método:
 
 * **`public` (Público):** Cualquier otra clase en todo el proyecto puede ver, leer o ejecutar este elemento sin restricciones.
 * **`private` (Privado):** El elemento queda encerrado dentro de la propia clase donde fue creado. Ninguna otra clase externa puede acceder a él directamente; para leerlo o modificarlo de forma segura, se deben crear métodos públicos intermediarios (conocidos como *getters* y *setters*).
+
+
+### En Dart: El Prefijo Guion Bajo (`_`).
+Dart decidió eliminar las palabras clave `public` y `private` para hacer el código más limpio y menos repetitivo:
+
+* **Público por defecto:** En Dart, absolutamente todo lo que escribas (clases, variables, constructores y métodos) es **público de manera automática**. No necesitas escribir ninguna palabra extra.
+* **Privado con guion bajo (`_`):** Si deseas que un atributo o método sea privado, simplemente colocas un **guion bajo (`_`) al inicio de su nombre** (por ejemplo, `_saldo`).
+* **Diferencia clave de alcance:** Mientras que en Java `private` protege el dato a nivel de **clase**, en Dart el guion bajo `_` protege el dato a nivel de **archivo (librería)**. Esto significa que dos clases distintas que vivan dentro del mismo archivo `.dart` pueden ver sus variables privadas entre sí, pero ningún archivo externo podrá acceder a ellas.
