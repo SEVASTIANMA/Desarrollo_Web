@@ -77,3 +77,28 @@ public class Estudiante {
 }
 ```
 
+#### Ejemplo Java 2: Clase `CuentaBancaria` (Uso de método tradicional con retorno y método privado auxiliar)
+
+```java
+// BLOQUE 1: Clase y atributo protegido
+public class CuentaBancaria {
+    private double saldo;
+
+    // BLOQUE 2: Constructor que exige un depósito inicial
+    public CuentaBancaria(double depositoInicial) {
+        this.saldo = depositoInicial;
+    }
+
+    // BLOQUE 3: Método tradicional público que devuelve un valor
+    public double retirarDinero(double monto) {
+        if (validarFondos(monto)) {
+            this.saldo = this.saldo - monto;
+        }
+        return this.saldo;
+    }
+
+    // BLOQUE 4: Método tradicional privado (herramienta interna)
+    private boolean validarFondos(double monto) {
+        return monto > 0 && this.saldo >= monto;
+    }
+}
